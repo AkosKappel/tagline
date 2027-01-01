@@ -59,8 +59,14 @@ defmodule ClothingStoreWeb.ShopLive.Index do
 
   # the catalogue is capped at 200 products, so it is simply read again
   defp load(socket) do
+    # without the descriptions, the largest field: the page doesn't show them, and every
+    # visitor's process holds this list
+    products =
+      for product <- Products.list_products(socket.assigns.filters),
+          do: %{product | description: nil}
+
     assign(socket,
-      products: Products.list_products(socket.assigns.filters),
+      products: products,
       categories: Products.list_categories()
     )
   end
