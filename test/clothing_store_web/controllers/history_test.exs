@@ -55,6 +55,39 @@ defmodule ClothingStoreWeb.HistoryTest do
              {"Linen shirt", "40.00", 15}
   end
 
+  test "a product keeps its 30 newest versions" do
+    product = product_fixture()
+    other = product_fixture()
+
+    for n <- 1..35,
+        reduce: product,
+        do: (product ->
+               {:ok, product} = Products.update_product(product, %{title: "Shirt #{n}"})
+               product)
+
+    versions = Products.History.list_versions(product.id, 100)
+    assert length(versions) == 30
+    assert hd(versions).snapshot["title"] == "Shirt 35"
+    assert [_created] = Products.History.list_versions(other.id, 100)
+  end
+
+  test "a change of sizes alone is recorded", %{conn: conn} do
+    product =
+      product_fixture(variants: [%{size: "S", colour: "red", stock: 4}, %{size: "M", stock: 1}])
+
+    [small, medium] = product.variants
+
+    {:ok, _} =
+      Products.update_product(Products.get_product!(product.id), %{
+        variants: [%{id: small.id, stock: 2}, %{id: medium.id, stock: 3}]
+      })
+
+    assert conn |> get(~p"/products/#{product}") |> html_response(200) =~
+             "sizes 4 × S red, 1 × M → 2 × S red, 3 × M"
+
+    assert [%{kind: "updated"} | _] = ClothingStore.ActivityFeed.recent()
+  end
+
   test "versions of another product can't be restored", %{conn: conn} do
     product = product_fixture()
     other = product_fixture()
@@ -84,7 +117,7 @@ defmodule ClothingStoreWeb.HistoryTest do
         discount_ends_on: today
       )
 
-    for path <- [~p"/products/#{product}", ~p"/products"] do
+    for path <- [~p"/products/#{product}", ~p"/products", ~p"/products/#{product}/label"] do
       html = conn |> get(path) |> html_response(200)
       assert html =~ "70,00 €"
       assert html =~ "−30 %"

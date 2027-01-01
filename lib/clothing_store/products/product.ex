@@ -70,6 +70,7 @@ defmodule ClothingStore.Products.Product do
     |> validate_photo()
     |> validate_tags()
     |> validate_number(:price, greater_than_or_equal_to: 0, less_than_or_equal_to: @max_amount)
+    |> validate_cents()
     |> validate_number(:stock, greater_than_or_equal_to: 0, less_than_or_equal_to: @max_amount)
     |> validate_discount()
     |> cast_assoc(:variants,
@@ -98,6 +99,16 @@ defmodule ClothingStore.Products.Product do
         changeset
         |> put_change(:stock, variants |> Enum.map(&(&1.stock || 0)) |> Enum.sum())
         |> validate_number(:stock, less_than_or_equal_to: @max_amount)
+  end
+
+  # only for a price within the limits: rounding a huge number raises
+  defp validate_cents(changeset) do
+    validate_change(changeset, :price, fn :price, price ->
+      if Keyword.has_key?(changeset.errors, :price) or
+           Decimal.equal?(price, Decimal.round(price, 2)),
+         do: [],
+         else: [price: "can have at most 2 decimal places"]
+    end)
   end
 
   # a discount needs all three fields, and the end can't come before the start

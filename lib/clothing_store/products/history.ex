@@ -13,8 +13,11 @@ defmodule ClothingStore.Products.History do
   # what restoring a version puts back: everything but the stock
   @revertable Enum.map(@snapshot_fields -- [:stock], &to_string/1)
 
+  # older ones are dropped, so a product edited over and over can't fill the disk
+  @max_versions 30
+
   @doc "A product's versions, newest first."
-  def list_versions(product_id, limit \\ 30) do
+  def list_versions(product_id, limit \\ @max_versions) do
     Version
     |> where([v], v.product_id == ^product_id)
     |> order_by(desc: :inserted_at, desc: :id)
@@ -46,7 +49,10 @@ defmodule ClothingStore.Products.History do
     end
   end
 
-  @doc "Records the state `product` is in after `action`, with that action's `changes`."
+  @doc """
+  Records the state `product` is in after `action`, with that action's `changes`, and
+  drops the product's versions beyond the newest #{@max_versions}.
+  """
   def log(product, action, changes) do
     Repo.insert!(%Version{
       product_id: product.id,
@@ -55,5 +61,17 @@ defmodule ClothingStore.Products.History do
         product |> Map.take(@snapshot_fields) |> Map.new(fn {k, v} -> {to_string(k), v} end),
       changes: changes
     })
+
+    Repo.delete_all(from(v in Version, where: v.id in subquery(excess(product.id))))
+    :ok
+  end
+
+  defp excess(product_id) do
+    from(v in Version,
+      where: v.product_id == ^product_id,
+      order_by: [desc: v.inserted_at, desc: v.id],
+      offset: @max_versions,
+      select: v.id
+    )
   end
 end

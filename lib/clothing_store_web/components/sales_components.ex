@@ -83,7 +83,8 @@ defmodule ClothingStoreWeb.SalesComponents do
   def sum_revenue(categories),
     do: categories |> Enum.map(&elem(&1, 1)) |> Enum.reduce(Decimal.new(0), &Decimal.add/2)
 
-  defp to_float(%Decimal{} = value), do: Decimal.to_float(value)
+  # to the cent: a float can't hold every stored decimal, and a chart can't show more
+  defp to_float(%Decimal{} = value), do: value |> Decimal.round(2) |> Decimal.to_float()
   defp to_float(value), do: value / 1
 
   @doc "A ranked table of `{product, quantity_sold}` rows, or an empty state."

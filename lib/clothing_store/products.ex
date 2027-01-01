@@ -306,7 +306,7 @@ defmodule ClothingStore.Products do
   changeset or `:not_found` of the first save that failed.
   """
   def save_all(saves) do
-    with {:ok, saved} <- Repo.transaction(fn -> Enum.map(saves, &save_one/1) end) do
+    with {:ok, saved} <- Repo.transaction(fn -> lock_and_save(saves) end) do
       for {kind, before, product} <- saved, do: log_event({:ok, product}, kind, before)
 
       # one message for all of them, so open pages load once and not once per product
@@ -316,6 +316,19 @@ defmodule ClothingStore.Products do
       counts = Enum.frequencies_by(saved, &elem(&1, 0))
       {:ok, %{created: counts["created"] || 0, updated: counts["updated"] || 0}}
     end
+  end
+
+  # the create lock first, then the products in id order, as sales and deliveries lock them:
+  # two imports, or an import and a sale, wait for each other instead of deadlocking
+  defp lock_and_save(saves) do
+    ids = for {_ref, {:update, id}, _attrs} <- saves, do: id
+    Repo.query!("SELECT pg_advisory_xact_lock($1)", [@create_lock])
+
+    Repo.all(
+      from(p in Product, where: p.id in ^ids, order_by: p.id, select: p.id, lock: "FOR UPDATE")
+    )
+
+    Enum.map(saves, &save_one/1)
   end
 
   defp save_one({ref, :create, attrs}),
@@ -345,12 +358,13 @@ defmodule ClothingStore.Products do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_product(%Product{} = product, attrs),
-    do: product |> save_product(attrs) |> announce("updated", product)
+  def update_product(%Product{} = product, attrs) do
+    product = Repo.preload(product, :variants)
+    product |> save_product(attrs) |> announce("updated", product)
+  end
 
   defp save_product(product, attrs) do
     product
-    |> Repo.preload(:variants)
     |> Product.changeset(attrs)
     |> Ecto.Changeset.optimistic_lock(:lock_version)
     |> Repo.update(stale_error_field: :base, stale_error_message: @stale_message)
@@ -489,7 +503,7 @@ defmodule ClothingStore.Products do
       |> Ecto.Changeset.change(deleted_at: nil)
       |> Repo.update()
       |> log_event("restored", product)
-      |> notify_subscribers(:product_created)
+      |> announce_saved()
     else
       true -> {:error, :catalogue_full}
       _ -> {:error, :not_found}
@@ -536,6 +550,14 @@ defmodule ClothingStore.Products do
   end
 
   defp log_event(error, _kind, _before), do: error
+
+  # unlike a new product, this one can belong anywhere in the list, so pages load again
+  defp announce_saved({:ok, product}) do
+    Phoenix.PubSub.broadcast(ClothingStore.PubSub, "products", {:products_saved, [product]})
+    {:ok, product}
+  end
+
+  defp announce_saved(error), do: error
 
   defp notify_subscribers({:ok, product}, event) do
     Phoenix.PubSub.broadcast(ClothingStore.PubSub, "products", {event, product})

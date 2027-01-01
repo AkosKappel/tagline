@@ -16,7 +16,7 @@ msgstr ""
 msgid "%{count} min ago"
 msgstr "vor %{count} Min."
 
-#: lib/clothing_store_web/components/activity_components.ex:132
+#: lib/clothing_store_web/components/activity_components.ex:135
 #, elixir-autogen, elixir-format
 msgid "%{field} %{old} → %{new}"
 msgstr "%{field} %{old} → %{new}"
@@ -111,7 +111,7 @@ msgstr[1] "%{count} weitere haben niedrigen Bestand"
 #: lib/clothing_store_web/components/activity_components.ex:54
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:133
 #: lib/clothing_store_web/live/product_live/index.html.heex:43
-#: lib/clothing_store_web/live/shop_live/index.ex:123
+#: lib/clothing_store_web/live/shop_live/index.ex:129
 #: lib/clothing_store_web/live/statistics_live.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "1 product"
@@ -360,7 +360,7 @@ msgstr "Abbrechen"
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:284
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:115
 #: lib/clothing_store_web/live/product_live/form.ex:281
-#: lib/clothing_store_web/live/shop_live/index.ex:105
+#: lib/clothing_store_web/live/shop_live/index.ex:111
 #: lib/clothing_store_web/live/statistics_live.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "Category"
@@ -520,7 +520,7 @@ msgstr "Demo-Info"
 #: lib/clothing_store_web/components/product_components.ex:135
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:291
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:142
-#: lib/clothing_store_web/live/product_live/form.ex:285
+#: lib/clothing_store_web/live/product_live/form.ex:286
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Beschreibung"
@@ -728,7 +728,7 @@ msgstr "Produkte importieren"
 msgid "Imported: %{created} added, %{updated} updated."
 msgstr "Importiert: %{created} hinzugefügt, %{updated} aktualisiert."
 
-#: lib/clothing_store_web/components/sales_components.ex:127
+#: lib/clothing_store_web/components/sales_components.ex:128
 #: lib/clothing_store_web/components/shop_components.ex:25
 #: lib/clothing_store_web/controllers/product_html.ex:34
 #, elixir-autogen, elixir-format
@@ -973,7 +973,7 @@ msgid "New product: %{title}"
 msgstr "Neues Produkt: %{title}"
 
 #: lib/clothing_store_web/controllers/product_html.ex:77
-#: lib/clothing_store_web/live/shop_live/index.ex:115
+#: lib/clothing_store_web/live/shop_live/index.ex:121
 #, elixir-autogen, elixir-format
 msgid "Newest first"
 msgstr "Neueste zuerst"
@@ -1123,7 +1123,7 @@ msgid "Percent off"
 msgstr "Rabatt in Prozent"
 
 #: lib/clothing_store_web/components/product_components.ex:144
-#: lib/clothing_store_web/live/product_live/form.ex:286
+#: lib/clothing_store_web/live/product_live/form.ex:287
 #, elixir-autogen, elixir-format
 msgid "Photo"
 msgstr "Foto"
@@ -1154,7 +1154,7 @@ msgid "Previous page"
 msgstr "Vorherige Seite"
 
 #: lib/clothing_store_web/components/product_components.ex:200
-#: lib/clothing_store_web/components/sales_components.ex:113
+#: lib/clothing_store_web/components/sales_components.ex:114
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:192
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:253
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:32
@@ -1169,13 +1169,13 @@ msgid "Price history"
 msgstr "Preisverlauf"
 
 #: lib/clothing_store_web/controllers/product_html.ex:79
-#: lib/clothing_store_web/live/shop_live/index.ex:117
+#: lib/clothing_store_web/live/shop_live/index.ex:123
 #, elixir-autogen, elixir-format
 msgid "Price: high to low"
 msgstr "Preis: absteigend"
 
 #: lib/clothing_store_web/controllers/product_html.ex:78
-#: lib/clothing_store_web/live/shop_live/index.ex:116
+#: lib/clothing_store_web/live/shop_live/index.ex:122
 #, elixir-autogen, elixir-format
 msgid "Price: low to high"
 msgstr "Preis: aufsteigend"
@@ -1211,7 +1211,7 @@ msgstr "Datenschutz"
 msgid "Processes"
 msgstr "Prozesse"
 
-#: lib/clothing_store_web/components/sales_components.ex:100
+#: lib/clothing_store_web/components/sales_components.ex:101
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "Product"
@@ -1449,7 +1449,7 @@ msgid "Schedulers"
 msgstr "Scheduler"
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:42
-#: lib/clothing_store_web/live/shop_live/index.ex:96
+#: lib/clothing_store_web/live/shop_live/index.ex:102
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr "Suche"
@@ -1528,7 +1528,7 @@ msgstr "Größen und Farben (optional)"
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-#: lib/clothing_store_web/components/sales_components.ex:120
+#: lib/clothing_store_web/components/sales_components.ex:121
 #, elixir-autogen, elixir-format
 msgid "Sold"
 msgstr "Verkauft"
@@ -1550,7 +1550,7 @@ msgid "Sort"
 msgstr "Sortieren"
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:146
-#: lib/clothing_store_web/live/shop_live/index.ex:113
+#: lib/clothing_store_web/live/shop_live/index.ex:119
 #, elixir-autogen, elixir-format
 msgid "Sort by"
 msgstr "Sortieren nach"
@@ -1942,7 +1942,7 @@ msgstr "Mit Größen hat jede ihren eigenen Bestand, und der Bestand des Produkt
 msgid "You must log in to access this page."
 msgstr "Sie müssen sich anmelden, um diese Seite aufzurufen."
 
-#: lib/clothing_store_web/components/activity_components.ex:135
+#: lib/clothing_store_web/components/activity_components.ex:138
 #, elixir-autogen, elixir-format
 msgid "category"
 msgstr "Kategorie"
@@ -1952,7 +1952,7 @@ msgstr "Kategorie"
 msgid "close"
 msgstr "schließen"
 
-#: lib/clothing_store_web/components/activity_components.ex:138
+#: lib/clothing_store_web/components/activity_components.ex:141
 #, elixir-autogen, elixir-format
 msgid "description"
 msgstr "Beschreibung"
@@ -1972,7 +1972,7 @@ msgstr "Rabattzeitraum geändert"
 msgid "just now"
 msgstr "gerade eben"
 
-#: lib/clothing_store_web/components/activity_components.ex:143
+#: lib/clothing_store_web/components/activity_components.ex:146
 #, elixir-autogen, elixir-format
 msgid "none"
 msgstr "keiner"
@@ -1982,12 +1982,12 @@ msgstr "keiner"
 msgid "or log in with your account"
 msgstr "oder melden Sie sich mit Ihrem Konto an"
 
-#: lib/clothing_store_web/components/activity_components.ex:139
+#: lib/clothing_store_web/components/activity_components.ex:142
 #, elixir-autogen, elixir-format
 msgid "photo"
 msgstr "Foto"
 
-#: lib/clothing_store_web/components/activity_components.ex:137
+#: lib/clothing_store_web/components/activity_components.ex:140
 #, elixir-autogen, elixir-format
 msgid "price"
 msgstr "Preis"
@@ -2007,12 +2007,12 @@ msgstr "aufgestockt"
 msgid "since %{date}"
 msgstr "seit %{date}"
 
-#: lib/clothing_store_web/components/activity_components.ex:136
+#: lib/clothing_store_web/components/activity_components.ex:139
 #, elixir-autogen, elixir-format
 msgid "stock"
 msgstr "Bestand"
 
-#: lib/clothing_store_web/components/activity_components.ex:140
+#: lib/clothing_store_web/components/activity_components.ex:143
 #, elixir-autogen, elixir-format
 msgid "tags"
 msgstr "Tags"
@@ -2022,7 +2022,7 @@ msgstr "Tags"
 msgid "tags %{old} → %{new}"
 msgstr "Tags %{old} → %{new}"
 
-#: lib/clothing_store_web/components/activity_components.ex:134
+#: lib/clothing_store_web/components/activity_components.ex:137
 #, elixir-autogen, elixir-format
 msgid "title"
 msgstr "Titel"
@@ -2151,7 +2151,7 @@ msgstr[1] "%{count} andere Besucher bearbeiten dieses Produkt gerade. Wenn einer
 msgid "Changed: %{fields}."
 msgstr "Geändert: %{fields}."
 
-#: lib/clothing_store_web/live/product_live/form.ex:287
+#: lib/clothing_store_web/live/product_live/form.ex:288
 #, elixir-autogen, elixir-format
 msgid "Discount"
 msgstr "Rabatt"
@@ -2302,7 +2302,7 @@ msgstr "Neue Ware unterwegs. Eine gebuchte Lieferung erhöht den Bestand."
 msgid "No purchase orders yet"
 msgstr "Noch keine Nachbestellungen"
 
-#: lib/clothing_store_web/live/shop_live/index.ex:156
+#: lib/clothing_store_web/live/shop_live/index.ex:162
 #, elixir-autogen, elixir-format
 msgid "Nothing matches your search"
 msgstr "Nichts gefunden"
@@ -2402,11 +2402,12 @@ msgstr "Nachbestellungen"
 msgid "Shop"
 msgstr "Shop"
 
-#: lib/clothing_store_web/live/shop_live/index.ex:159
+#: lib/clothing_store_web/live/shop_live/index.ex:165
 #, elixir-autogen, elixir-format
 msgid "Show everything"
 msgstr "Alles anzeigen"
 
+#: lib/clothing_store_web/live/product_live/form.ex:285
 #: lib/clothing_store_web/live/shop_live/show.ex:72
 #, elixir-autogen, elixir-format
 msgid "Sizes"
@@ -2432,7 +2433,7 @@ msgstr "Vorgeschlagen"
 msgid "That order was already delivered or cancelled."
 msgstr "Diese Bestellung wurde bereits geliefert oder storniert."
 
-#: lib/clothing_store_web/live/shop_live/index.ex:73
+#: lib/clothing_store_web/live/shop_live/index.ex:79
 #: lib/clothing_store_web/live/shop_live/show.ex:55
 #, elixir-autogen, elixir-format
 msgid "The collection"
@@ -2468,7 +2469,7 @@ msgstr "Die Vorschläge decken weitere 30 Tage mit Verkäufen wie zuletzt ab und
 msgid "There can be %{max} open orders at once. Book or cancel one first."
 msgstr "Es können höchstens %{max} Bestellungen gleichzeitig offen sein. Bitte zuerst eine buchen oder stornieren."
 
-#: lib/clothing_store_web/live/shop_live/index.ex:76
+#: lib/clothing_store_web/live/shop_live/index.ex:82
 #, elixir-autogen, elixir-format
 msgid "This is what customers see. Prices and stock change here the moment someone edits them in the dashboard. It's a demo, so nothing is for sale."
 msgstr "Das sehen die Kunden. Preise und Bestand ändern sich hier, sobald sie jemand im Dashboard bearbeitet. Es ist eine Demo, verkauft wird nichts."
@@ -2482,3 +2483,8 @@ msgstr "Stück"
 #, elixir-autogen, elixir-format
 msgid "was delivered:"
 msgstr "wurde geliefert:"
+
+#: lib/clothing_store_web/components/activity_components.ex:132
+#, elixir-autogen, elixir-format
+msgid "sizes %{old} → %{new}"
+msgstr "Größen %{old} → %{new}"

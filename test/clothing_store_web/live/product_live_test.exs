@@ -68,5 +68,15 @@ defmodule ClothingStoreWeb.ProductLiveTest do
     refute has_element?(lv, "button", "Load more")
   end
 
+  test "undoing a delete further down hides no product", %{conn: conn} do
+    [oldest | _] = for n <- 1..30, do: product_fixture(%{title: "Product #{n}"})
+    {:ok, _} = ClothingStore.Products.delete_product(oldest)
+    {:ok, lv, _html} = live(conn, ~p"/")
+
+    {:ok, _} = ClothingStore.Products.restore_product(oldest.id)
+    lv |> element("button", "Load more") |> render_click()
+    assert lv |> render() |> count_products() == 30
+  end
+
   defp count_products(html), do: length(Regex.scan(~r/id="product-\d+"/, html))
 end

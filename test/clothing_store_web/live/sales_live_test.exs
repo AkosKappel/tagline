@@ -74,5 +74,12 @@ defmodule ClothingStoreWeb.SalesLiveTest do
       {:ok, _} = ClothingStore.Products.update_product(product, %{stock: 0})
       assert render(lv) =~ "1 product"
     end
+
+    test "survive a price too small for a float", %{conn: conn} do
+      shirt = product_fixture(title: "Linen shirt")
+      sale_fixture([{%{shirt | price: Decimal.new("1e-400")}, 1}])
+
+      assert conn |> get(~p"/statistics") |> html_response(200) =~ "Linen shirt"
+    end
   end
 end

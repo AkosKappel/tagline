@@ -207,6 +207,19 @@ defmodule ClothingStore.ProductsTest do
       assert errors_on_attrs(%{price: "0", stock: 0}) == %{}
     end
 
+    test "refuses prices below a cent" do
+      for price <- ["9.999", "1e-400", "0.0000001"],
+          do:
+            assert(
+              %{price: ["can have at most 2 decimal places"]} = errors_on_attrs(%{price: price})
+            )
+
+      for price <- ["9.99", "9.990", "1e2"], do: assert(errors_on_attrs(%{price: price}) == %{})
+
+      for price <- ["1e400", "-1e400"],
+          do: assert(%{price: [_]} = errors_on_attrs(%{price: price}))
+    end
+
     defp fill_catalogue(count) do
       now = DateTime.utc_now() |> DateTime.truncate(:second)
 

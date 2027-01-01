@@ -128,6 +128,9 @@ defmodule ClothingStoreWeb.ActivityComponents do
         new: Enum.join(new, ", ") |> blank_dash()
       )
 
+  def change_text({"sizes", [old, new]}),
+    do: gettext("sizes %{old} → %{new}", old: blank_dash(old), new: blank_dash(new))
+
   def change_text({field, [old, new]}),
     do: gettext("%{field} %{old} → %{new}", field: field_label(field), old: old, new: new)
 

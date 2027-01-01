@@ -133,6 +133,9 @@ msgstr ""
 msgid "is listed twice"
 msgstr ""
 
+msgid "can have at most 2 decimal places"
+msgstr ""
+
 msgid "is needed for a discount"
 msgstr ""
 

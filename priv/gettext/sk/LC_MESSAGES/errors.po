@@ -134,6 +134,9 @@ msgstr "sa nezhoduje s heslom"
 msgid "is listed twice"
 msgstr "je uvedené dvakrát"
 
+msgid "can have at most 2 decimal places"
+msgstr "môže mať najviac 2 desatinné miesta"
+
 msgid "is needed for a discount"
 msgstr "je potrebné pre zľavu"
 

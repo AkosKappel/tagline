@@ -282,6 +282,7 @@ defmodule ClothingStoreWeb.ProductLive.Form do
   defp field_label("price"), do: gettext("Price")
   defp field_label("stock"), do: gettext("Stock")
   defp field_label("tags"), do: gettext("Tags")
+  defp field_label("sizes"), do: gettext("Sizes")
   defp field_label("description"), do: gettext("Description")
   defp field_label("photo"), do: gettext("Photo")
   defp field_label(_discount), do: gettext("Discount")

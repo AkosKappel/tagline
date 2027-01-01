@@ -125,6 +125,9 @@ msgstr "stimmt nicht mit dem Passwort überein"
 msgid "is listed twice"
 msgstr "ist doppelt aufgeführt"
 
+msgid "can have at most 2 decimal places"
+msgstr "darf höchstens 2 Nachkommastellen haben"
+
 msgid "is needed for a discount"
 msgstr "ist für einen Rabatt erforderlich"
 
