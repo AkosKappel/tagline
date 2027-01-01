@@ -21,7 +21,6 @@ config=(
 )
 
 env_value() { grep -E "^$1=" .env | tail -1 | cut -d= -f2- || true; }
-previous=$(env_value IMAGE_TAG)
 port=$(env_value APP_PORT); port=${port:-8083}
 backup_dir=$(env_value BACKUP_DIR); backup_dir=${backup_dir:-$HOME/backups/tagline}
 
@@ -34,10 +33,17 @@ else
   tag="sha-${sha:0:7}"
 fi
 [[ "$tag" =~ ^sha-[0-9a-f]{7}$ ]] || { echo "Expected a tag like sha-1234567" >&2; exit 1; }
-if [[ "$tag" == "$previous" ]]; then
+# The container decides what is running: .env already names the new tag when a deploy fails.
+# One that is up but whose deploy did not finish well is deployed again too.
+container=$(docker inspect -f '{{.Config.Image}} {{.State.Health.Status}}' tagline-prod-app 2>/dev/null || true)
+if [[ "$container" == "$image:$tag healthy" && "$(tail -n 1 deploys.log 2>/dev/null)" == *" -> $tag ok" ]]; then
   echo "Already running $tag"
   exit 0
 fi
+running=${container%% *}
+running=${running##*:}
+# The last version that deployed well, other than this one.
+previous=$(awk -v tag="$tag" '$NF == "ok" && $(NF - 1) != tag { last = $(NF - 1) } END { print last }' deploys.log 2>/dev/null || true)
 docker manifest inspect "$image:$tag" >/dev/null ||
   { echo "Image $image:$tag not found on GHCR" >&2; exit 1; }
 
@@ -52,13 +58,14 @@ if ((distance < 20 || distance > 1420)); then
   exit 1
 fi
 
-echo "Deploying $tag (running: ${previous:-none})"
+echo "Deploying $tag (running: ${running:-none})"
 
-# A dump right before the new version migrates, kept 14 days. Skipped on the very first
-# deploy, when the database container does not exist yet.
+# A dump right before the new version migrates, kept 14 days. The time in the name keeps a
+# second attempt from replacing the dump of the first. Skipped on the very first deploy, when
+# the database container does not exist yet.
 if docker compose ps --status running --services | grep -qx db; then
   mkdir -p "$backup_dir"
-  dump="$backup_dir/tagline-$(date +%F)-before-$tag.dump"
+  dump="$backup_dir/tagline-$(date +%F-%H%M%S)-before-$tag.dump"
   docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom' >"$dump.part"
   mv "$dump.part" "$dump"
   find "$backup_dir" -name 'tagline-*.dump' -mtime +14 -delete
@@ -109,10 +116,12 @@ fi
 
 result=ok
 [[ $status == 0 ]] || result=failed
-echo "$(date -Iseconds) ${previous:-none} -> $tag $result" >>deploys.log
+echo "$(date -Iseconds) ${running:-none} -> $tag $result" >>deploys.log
 if [[ "$result" != ok ]]; then
   echo "Deploy of $tag failed. Logs: docker compose logs app nginx" >&2
-  [[ -n "$previous" ]] && echo "Back to the previous version (same schema only): ./deploy.sh $previous" >&2
+  if [[ -n "$previous" ]]; then
+    echo "Back to the previous version (same schema only): ./deploy.sh $previous" >&2
+  fi
   [[ -n "${dump:-}" ]] && echo "Data as it was before: $dump (restore in infra/apps/tagline/operations.md)" >&2
   exit 1
 fi

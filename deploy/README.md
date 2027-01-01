@@ -30,8 +30,9 @@ green commit, checks the image exists, refuses to run within 20 minutes of the n
 reset, dumps the database to `BACKUP_DIR`, fetches `nginx.conf`, the maintenance page and
 the role script of that commit into `config/`, sets `IMAGE_TAG`, pulls, starts (the app
 migrates on start), waits for the health check and checks a few pages. Each deploy is
-appended to `deploys.log`. `./deploy.sh sha-1234567` deploys a given tag, which is also how
-to go back (only to a version with the same schema; otherwise restore the dump).
+appended to `deploys.log`. Running it again after a failed deploy deploys again.
+`./deploy.sh sha-1234567` deploys a given tag, which is also how to go back (only to a
+version with the same schema; otherwise restore the dump).
 
 Maintenance mode: `touch config/maintenance/on` in the deploy folder, remove it to end it.
 
