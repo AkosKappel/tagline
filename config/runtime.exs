@@ -126,7 +126,7 @@ if config_env() == :prod do
     http: [ip: {0, 0, 0, 0}, port: port],
     secret_key_base: secret_key_base
 
-  # Nothing is sent: e-mails (e.g. change-email links) are written to the log.
+  # Nothing is sent: the log only notes the recipient, not the e-mail or its links.
   config :clothing_store, ClothingStore.Mailer, adapter: Swoosh.Adapters.Logger, level: :info
 
   # ## SSL Support
